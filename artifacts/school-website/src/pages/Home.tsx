@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { BookOpen, Users, Award, GraduationCap, Heart, Star } from "lucide-react";
+import { BookOpen, Users, Award, GraduationCap, Heart, Star, Download, MapPin, Camera } from "lucide-react";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -49,6 +49,24 @@ const stats = [
   { value: "٥٠٠+", label: "خريج متميز" },
   { value: "٩٨٪", label: "نسبة النجاح" },
   { value: "٣٠+", label: "معلماً متخصصاً" },
+];
+
+const downloads = [
+  { title: "المنهج الشرعي - الصف العاشر", size: "PDF", icon: "📖" },
+  { title: "المنهج التربوي - الصف العاشر", size: "PDF", icon: "📚" },
+  { title: "المنهج الشرعي - الصف الحادي عشر", size: "PDF", icon: "📖" },
+  { title: "المنهج التربوي - الصف الحادي عشر", size: "PDF", icon: "📚" },
+  { title: "الجدول الدراسي السنوي", size: "PDF", icon: "🗓️" },
+  { title: "دليل الطالب والأسرة", size: "PDF", icon: "📋" },
+];
+
+const galleryItems = [
+  { label: "حفل التخرج ٢٠٢٤", color: "from-[#009D43] to-[#005a25]", emoji: "🎓" },
+  { label: "مسابقة القرآن الكريم", color: "from-[#76005A] to-[#4a0038]", emoji: "📿" },
+  { label: "يوم المعلم", color: "from-[#009D43] to-[#007a34]", emoji: "👨‍🏫" },
+  { label: "الرحلة السنوية", color: "from-amber-500 to-amber-700", emoji: "🏕️" },
+  { label: "المعسكر الصيفي", color: "from-blue-500 to-blue-700", emoji: "⛺" },
+  { label: "نشاط بيئي", color: "from-emerald-500 to-emerald-700", emoji: "🌿" },
 ];
 
 export default function Home() {
@@ -107,13 +125,13 @@ export default function Home() {
               href="/admissions"
               className="px-8 py-4 bg-white text-[#009D43] font-bold rounded-xl hover:bg-gray-50 transition-all shadow-lg text-base"
             >
-              سجّل الآن
+              انتسب إلينا
             </Link>
             <Link
-              href="/about"
-              className="px-8 py-4 bg-transparent border-2 border-white text-white font-bold rounded-xl hover:bg-white/10 transition-all text-base"
+              href="/donate"
+              className="px-8 py-4 bg-yellow-400 text-gray-900 font-bold rounded-xl hover:bg-yellow-300 transition-all shadow-lg text-base"
             >
-              اعرف أكثر
+              ادعمنا 💛
             </Link>
           </motion.div>
         </div>
@@ -122,7 +140,7 @@ export default function Home() {
       </section>
 
       {/* Stats Section */}
-      <section className="bg-white py-12 border-b border-gray-100">
+      <section id="stats" className="bg-white py-12 border-b border-gray-100">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, i) => (
@@ -140,6 +158,21 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={4}
+            className="flex justify-center mt-8"
+          >
+            <Link
+              href="/about"
+              className="px-7 py-3 border-2 border-[#009D43] text-[#009D43] font-bold rounded-xl hover:bg-[#009D43] hover:text-white transition-all text-sm"
+            >
+              اعرف أكثر عن مدرستنا
+            </Link>
+          </motion.div>
         </div>
       </section>
 
@@ -188,8 +221,167 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Curriculum Downloads Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={0}
+            className="text-center mb-12"
+          >
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#009D43]/10 text-[#009D43] rounded-full text-sm font-bold mb-4">
+              <Download className="w-4 h-4" />
+              تحميل المناهج
+            </span>
+            <h2 className="text-3xl md:text-4xl font-black text-gray-900 mb-3">
+              تنزيل المناهج الدراسية والكتب
+            </h2>
+            <p className="text-gray-600 max-w-xl mx-auto">
+              حمّل المناهج والمقررات الدراسية للسنة الحالية مباشرة
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {downloads.map((file, i) => (
+              <motion.div
+                key={i}
+                custom={i}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUp}
+              >
+                <button
+                  className="w-full flex items-center gap-4 bg-gray-50 hover:bg-[#009D43]/5 border border-gray-200 hover:border-[#009D43]/30 rounded-xl p-4 transition-all text-right group"
+                  onClick={() => alert("سيتم إضافة الملف قريباً")}
+                >
+                  <div className="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-2xl flex-shrink-0">
+                    {file.emoji}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-semibold text-gray-900 text-sm group-hover:text-[#009D43] transition-colors truncate">
+                      {file.title}
+                    </p>
+                    <p className="text-xs text-gray-400 mt-0.5">{file.size}</p>
+                  </div>
+                  <Download className="w-4 h-4 text-gray-400 group-hover:text-[#009D43] transition-colors flex-shrink-0" />
+                </button>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery Section */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={0}
+            className="text-center mb-12"
+          >
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#76005A]/10 text-[#76005A] rounded-full text-sm font-bold mb-4">
+              <Camera className="w-4 h-4" />
+              معرض الصور
+            </span>
+            <h2 className="text-3xl md:text-4xl font-black text-gray-900 mb-3">
+              معرض الصور والأحداث
+            </h2>
+            <p className="text-gray-600 max-w-xl mx-auto">
+              لحظات من حياتنا المدرسية تجسّد التعليم والتربية والأخوّة
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            {galleryItems.map((item, i) => (
+              <motion.div
+                key={i}
+                custom={i}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUp}
+                className={`relative rounded-2xl overflow-hidden bg-gradient-to-br ${item.color} aspect-video flex items-center justify-center cursor-pointer hover:scale-[1.02] transition-transform`}
+              >
+                <div className="text-center text-white p-4">
+                  <div className="text-4xl mb-2">{item.emoji}</div>
+                  <p className="font-bold text-sm">{item.label}</p>
+                </div>
+                <div className="absolute inset-0 bg-black/20 hover:bg-black/10 transition-colors" />
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Map Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={0}
+            className="text-center mb-10"
+          >
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#009D43]/10 text-[#009D43] rounded-full text-sm font-bold mb-4">
+              <MapPin className="w-4 h-4" />
+              موقعنا
+            </span>
+            <h2 className="text-3xl font-black text-gray-900 mb-2">موقع المدرسة على الخريطة</h2>
+            <p className="text-gray-500">سوريا - ريف دمشق - عين التينة</p>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={1}
+            className="rounded-2xl overflow-hidden shadow-lg border border-gray-200"
+          >
+            <iframe
+              title="موقع مدرسة زيد بن حارثة"
+              src="https://maps.google.com/maps?q=33.812000,36.556306&z=15&output=embed"
+              width="100%"
+              height="400"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={2}
+            className="mt-4 flex justify-center"
+          >
+            <a
+              href="https://maps.google.com/?q=33.812000,36.556306"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#009D43] text-white font-bold rounded-xl hover:bg-[#007a34] transition-all shadow-md text-sm"
+            >
+              <MapPin className="w-4 h-4" />
+              افتح في خرائط Google
+            </a>
+          </motion.div>
+        </div>
+      </section>
+
       {/* CTA Banner */}
-      <section className="py-20">
+      <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, scale: 0.97 }}
@@ -210,12 +402,20 @@ export default function Home() {
               <p className="text-white/85 text-lg mb-8 max-w-xl mx-auto">
                 باب الانتساب مفتوح لأبنائكم الراغبين في نهل العلم الشرعي والأكاديمي
               </p>
-              <Link
-                href="/admissions"
-                className="inline-block px-10 py-4 bg-white text-[#76005A] font-black rounded-xl hover:bg-gray-50 transition-all shadow-lg text-base"
-              >
-                ابدأ التسجيل الآن
-              </Link>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Link
+                  href="/admissions"
+                  className="inline-block px-10 py-4 bg-white text-[#76005A] font-black rounded-xl hover:bg-gray-50 transition-all shadow-lg text-base"
+                >
+                  انتسب إلينا
+                </Link>
+                <Link
+                  href="/donate"
+                  className="inline-block px-10 py-4 bg-yellow-400 text-gray-900 font-black rounded-xl hover:bg-yellow-300 transition-all shadow-lg text-base"
+                >
+                  ادعمنا 💛
+                </Link>
+              </div>
             </div>
           </motion.div>
         </div>

@@ -1,0 +1,65 @@
+Project Goal: Update and refine the existing Arabic educational website for "Zaid bin Harithah School" with specific UI/UX enhancements and new functional sections.
+
+1. Branding & Visual Identity (Asset Management):
+
+Header: Display the school logo in White to balance the background colors. Directly beneath the logo, place the calligraphy file ZaydbnHarithah Name instead of standard text.
+
+Footer: Use the calligraphy file ZaydbnHarithah Name as the primary brand signature in the footer section.
+
+Parent Portal: In the login/portal interface, replace the school photo with either ZaydbnHarithah Name or ZaydbnHarithah Logo for a more professional, branded look.
+
+2. Navigation & UI Adjustments:
+
+Primary CTA: Change the "Register Now" button text to "انتسب إلينا".
+
+Donation CTA: Add a new button "ادعمنا" directly below the "Join Us" button, linking to the new Donation page.
+
+Secondary CTA: Move the "Learn More" (اعرف أكثر) button to be positioned under the "School Statistics" section.
+
+Scroll Behavior: Ensure that clicking navigation links (Home, Admissions, etc.) does not force a hard jump to the top of the page if the user is already on the target section; implement smooth anchor scrolling.
+
+Footer Add-on: Add a "Support Us" (تبرع الآن) button in the footer for easy access.
+
+3. New Functional Sections:
+
+Curriculum Downloads: Create a section/button for "تنزيل المناهج الدراسية والكتب" with downloadable file placeholders.
+
+Gallery: Add a dedicated "معرض الصور والأحداث" using a clean grid or slider to showcase school activities.
+
+Map Integration: Embed or link the school location: [33°48'43.2"N 36°33'22.7"E] with the title "موقع المدرسة على الخريطة".
+
+4. Donation Page (صفحة التبرع):
+
+Create a dedicated page for donations containing:
+
+4 Payment Methods: (1) Sham Cash (شام كاش), (2) Bank Transfer (عبر البنك), (3) Contact Administration (التواصل مع المسؤول), (4) Visit the School (المجيء إلى الثانوية).
+
+Inspirational Content: Include Quranic verses and Hadiths encouraging charity and supporting education.
+
+5. Contact Information & Social Media (RTL Support):
+
+Contact Details:
+
+Address: سوريا - ريف دمشق - عين التينة
+
+Phone: +963939623830
+
+Email: ZaydbnHarithah@proton.me
+
+Social Media Links (Channels/Pages):
+
+Facebook: https://facebook.com/ZaydbnHarithah
+
+Instagram: https://instagram.com/ZaydbnHarithah
+
+Telegram: https://t.me/ZaydbnHarithah
+
+WhatsApp Channel: https://whatsapp.com/channel/0029VbAUFbQDTkK3k8qY7j1M
+
+Direct Support/Contact Links:
+
+WhatsApp Direct: https://wa.me/963939623830
+
+Telegram Chat: https://t.me/ChatZaydbnHarithah
+
+Technical Note: All text must be in Arabic, maintaining RTL layout, and ensuring high performance for mobile and Comet browser users.

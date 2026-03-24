@@ -8,6 +8,7 @@ import Home from "@/pages/Home";
 import About from "@/pages/About";
 import Admissions from "@/pages/Admissions";
 import Parents from "@/pages/Parents";
+import Donate from "@/pages/Donate";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -20,6 +21,7 @@ function Router() {
         <Route path="/about" component={About} />
         <Route path="/admissions" component={Admissions} />
         <Route path="/parents" component={Parents} />
+        <Route path="/donate" component={Donate} />
         <Route component={NotFound} />
       </Switch>
     </AnimatePresence>

@@ -64,9 +64,14 @@ function LoginForm({ onLogin }: { onLogin: () => void }) {
       >
         <div className="text-center mb-8">
           <img
-            src="/logo-profile.png"
+            src="/name.png"
+            alt="مدرسة زيد بن حارثة الشرعية"
+            className="h-14 w-auto mx-auto object-contain mb-2"
+          />
+          <img
+            src="/logo.png"
             alt="شعار المدرسة"
-            className="h-20 w-auto mx-auto object-contain mb-4"
+            className="h-14 w-auto mx-auto object-contain mb-3"
           />
           <h1 className="text-2xl font-black text-gray-900">بوابة الأهل</h1>
           <p className="text-gray-500 text-sm mt-1">أدخل بيانات الدخول للمتابعة</p>
