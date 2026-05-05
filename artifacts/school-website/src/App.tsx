@@ -12,6 +12,7 @@ import Parents from "@/pages/Parents";
 import Donate from "@/pages/Donate";
 import News from "@/pages/News";
 import Contact from "@/pages/Contact";
+import Curriculum from "@/pages/Curriculum";
 import Tasgel from "@/pages/Tasgel";
 import Admin from "@/pages/Admin";
 import NotFound from "@/pages/not-found";
@@ -37,6 +38,7 @@ function Router() {
         <Route path="/donate" component={Donate} />
         <Route path="/news" component={News} />
         <Route path="/contact" component={Contact} />
+        <Route path="/curriculum" component={Curriculum} />
         <Route path="/tasgel" component={Tasgel} />
         <Route path="/admin" component={Admin} />
         <Route component={NotFound} />

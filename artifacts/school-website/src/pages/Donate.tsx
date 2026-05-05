@@ -6,7 +6,7 @@ const fadeUp = {
   hidden: { opacity: 0, y: 30 },
   visible: (i: number) => ({
     opacity: 1, y: 0,
-    transition: { delay: i * 0.1, duration: 0.6, ease: "easeOut" },
+    transition: { delay: i * 0.1, duration: 0.6, ease: [0.4, 0, 0.2, 1] as any },
   }),
 };
 
@@ -18,7 +18,7 @@ function CopyBtn({ text }: { text: string }) {
     setTimeout(() => setCopied(false), 2000);
   };
   return (
-    <button onClick={copy} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/80 hover:bg-white rounded-lg text-xs font-bold text-gray-700 transition-all shadow-sm" title="نسخ">
+    <button onClick={copy} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/80 hover:bg-white rounded-lg text-xs font-bold text-gray-700 transition-all shadow-sm">
       {copied ? <Check className="w-3.5 h-3.5 text-[#009D43]" /> : <Copy className="w-3.5 h-3.5" />}
       {copied ? "تم النسخ" : "نسخ"}
     </button>
@@ -35,7 +35,7 @@ const verses = [
 export default function Donate() {
   return (
     <div className="pt-20">
-      {/* Hero - softened gradient */}
+      {/* Hero */}
       <section className="relative bg-gradient-to-bl from-amber-300 via-amber-400 to-yellow-500 py-20 text-center overflow-hidden">
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.3'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")` }} />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -81,10 +81,8 @@ export default function Donate() {
             <motion.div custom={0} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
               className="bg-white rounded-2xl shadow-sm border-2 border-[#009D43] overflow-hidden">
               <div className="bg-gradient-to-r from-[#009D43] to-[#007a34] p-5 flex items-center gap-4">
-                <div className="w-14 h-14 bg-white rounded-xl flex items-center justify-center shadow-md flex-shrink-0">
-                  <img src="https://shamcash.sy/wp-content/uploads/shamcash-icon.png"
-                    onError={(e) => { (e.target as HTMLImageElement).src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23009D43'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z'/%3E%3C/svg%3E" }}
-                    alt="شام كاش" className="w-10 h-10 object-contain" />
+                <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-md flex-shrink-0 p-2">
+                  <img src="/shamcash-logo.png" alt="شام كاش" className="w-full h-full object-contain" />
                 </div>
                 <div>
                   <h3 className="text-white font-black text-xl">شام كاش</h3>
@@ -93,17 +91,24 @@ export default function Donate() {
               </div>
               <div className="p-6 bg-[#009D43]/5">
                 <p className="text-gray-700 text-sm mb-5 leading-relaxed">يمكنكم التبرع بسهولة عبر تطبيق شام كاش بإرسال المبلغ إلى:</p>
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between bg-white rounded-xl px-4 py-3 shadow-sm">
-                    <div>
-                      <p className="text-xs text-gray-500">رقم الحساب</p>
-                      <p className="font-bold text-gray-900" dir="ltr">123456789af</p>
+                <div className="flex flex-col md:flex-row gap-4 items-center">
+                  <div className="space-y-3 flex-1">
+                    <div className="flex items-center justify-between bg-white rounded-xl px-4 py-3 shadow-sm">
+                      <div>
+                        <p className="text-xs text-gray-500 mb-0.5">رقم الحساب</p>
+                        <p className="font-bold text-gray-900 text-xs" dir="ltr">0541ce966968ea22969d206dad3ce16e</p>
+                      </div>
+                      <CopyBtn text="0541ce966968ea22969d206dad3ce16e" />
                     </div>
-                    <CopyBtn text="123456789af" />
+                    <div className="bg-white rounded-xl px-4 py-3 shadow-sm">
+                      <p className="text-xs text-gray-500 mb-0.5">اسم صاحب الحساب</p>
+                      <p className="font-bold text-gray-900 text-sm">ثانوية زيد بن حارثة الشرعية</p>
+                    </div>
                   </div>
-                  <div className="bg-white rounded-xl px-4 py-3 shadow-sm">
-                    <p className="text-xs text-gray-500">اسم صاحب الحساب</p>
-                    <p className="font-bold text-gray-900">ثانوية زيد بن حارثة الشرعية</p>
+                  {/* QR Code */}
+                  <div className="flex-shrink-0 bg-white rounded-2xl p-2 shadow-sm border border-gray-100">
+                    <img src="/shamcash-account.png" alt="QR شام كاش" className="w-32 h-32 object-contain" />
+                    <p className="text-center text-xs text-gray-400 mt-1">امسح الكود للدفع</p>
                   </div>
                 </div>
               </div>
@@ -139,23 +144,21 @@ export default function Donate() {
                 </div>
               </div>
               <div className="p-6 bg-blue-50">
-                <p className="text-gray-700 text-sm mb-5 leading-relaxed">تواصل مباشرة مع إدارة الثانوية لترتيب التبرع:</p>
+                <p className="text-gray-700 text-sm mb-5">تواصل مع إدارة الثانوية لترتيب التبرع:</p>
                 <div className="space-y-3">
                   <div className="flex items-center justify-between bg-white rounded-xl px-4 py-3 shadow-sm">
                     <div className="flex items-center gap-2">
                       <Phone className="w-4 h-4 text-blue-600" />
                       <p className="font-bold text-gray-900" dir="ltr">+963 933 551 545</p>
                     </div>
-                    <div className="flex gap-2">
-                      <CopyBtn text="+963933551545" />
-                    </div>
+                    <CopyBtn text="+963933551545" />
                   </div>
                   <a href="tel:+963933551545" className="flex items-center justify-center gap-2 w-full py-3 rounded-xl font-bold text-sm text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-sm">
                     <Phone className="w-4 h-4" />اتصل الآن
                   </a>
                   <a href="https://wa.me/963933551545" target="_blank" rel="noopener noreferrer"
                     className="flex items-center justify-center gap-2 w-full py-3 rounded-xl font-bold text-sm text-white bg-[#25D366] hover:bg-[#1da851] transition-colors shadow-sm">
-                    <svg className="w-4 h-4 fill-white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    <svg className="w-4 h-4 fill-white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" /></svg>
                     واتساب
                   </a>
                 </div>
@@ -173,7 +176,7 @@ export default function Donate() {
                 </div>
               </div>
               <div className="p-6 bg-amber-50">
-                <p className="text-gray-700 text-sm mb-5 leading-relaxed">يسعدنا استقبالكم في مقر الثانوية لتسليم تبرعكم يداً بيد:</p>
+                <p className="text-gray-700 text-sm mb-5">يسعدنا استقبالكم في مقر الثانوية لتسليم تبرعكم يداً بيد:</p>
                 <div className="space-y-3">
                   <div className="bg-white rounded-xl px-4 py-3 shadow-sm">
                     <div className="flex items-start gap-2">
@@ -187,7 +190,7 @@ export default function Donate() {
                   <div className="bg-white rounded-xl px-4 py-3 shadow-sm">
                     <p className="text-xs text-gray-500 mb-1">أوقات الدوام</p>
                     <p className="font-bold text-gray-900 text-sm">الأحد — الخميس</p>
-                    <p className="text-gray-600 text-sm">08:00 صباحاً — 13:00 ظهراً</p>
+                    <p className="text-gray-600 text-sm">08:00 صباحاً — 01:00 ظهراً</p>
                   </div>
                   <a href="https://maps.google.com/?q=33.812000,36.556306" target="_blank" rel="noopener noreferrer"
                     className="flex items-center justify-center gap-2 w-full py-3 rounded-xl font-bold text-sm text-white bg-amber-600 hover:bg-amber-700 transition-colors shadow-sm">
@@ -200,16 +203,12 @@ export default function Donate() {
         </div>
       </section>
 
-      {/* Final */}
       <section className="py-16 bg-white">
         <div className="max-w-3xl mx-auto px-4 text-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
             <div className="text-5xl mb-4">🤲</div>
             <h2 className="text-2xl font-black text-gray-900 mb-3">جزاكم الله خير الجزاء</h2>
-            <p className="text-gray-600 leading-relaxed">
-              كل تبرع — مهما كان حجمه — يُسهم في بناء جيل قرآني مبدع.
-              تبرّعكم صدقة جارية تُكتب في ميزان حسناتكم بإذن الله.
-            </p>
+            <p className="text-gray-600 leading-relaxed">كل تبرع — مهما كان حجمه — يُسهم في بناء جيل قرآني مبدع. تبرّعكم صدقة جارية تُكتب في ميزان حسناتكم بإذن الله.</p>
           </motion.div>
         </div>
       </section>

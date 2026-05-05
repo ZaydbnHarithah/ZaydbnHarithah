@@ -1,13 +1,13 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
 import { useState } from "react";
-import { BookOpen, Users, Award, GraduationCap, Heart, Star, Download, MapPin, Camera, Share2, ChevronDown, ChevronUp, Newspaper, Calendar } from "lucide-react";
+import { BookOpen, Users, Award, GraduationCap, Heart, Star, Download, MapPin, Camera, Share2, ChevronRight, Newspaper, Calendar, X } from "lucide-react";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
   visible: (i: number) => ({
     opacity: 1, y: 0,
-    transition: { delay: i * 0.1, duration: 0.6, ease: "easeOut" },
+    transition: { delay: i * 0.1, duration: 0.6, ease: [0.4, 0, 0.2, 1] as any },
   }),
 };
 
@@ -18,30 +18,98 @@ const stats = [
   { value: "+٢٠", label: "معلماً متخصصاً" },
 ];
 
-const features = [
-  { icon: <BookOpen className="w-7 h-7 text-[#009D43]" />, title: "المنهج الشرعي", desc: "منهج وزارة الأوقاف الشرعي المتكامل لتخريج أجيال راسخة في العلم الديني" },
-  { icon: <GraduationCap className="w-7 h-7 text-[#009D43]" />, title: "المنهج التربوي", desc: "منهج وزارة التربية الوطني لضمان التفوق الأكاديمي والانفتاح على علوم العصر" },
-  { icon: <Users className="w-7 h-7 text-[#009D43]" />, title: "بيئة تربوية آمنة", desc: "بيئة تعليمية محفزة تنمي شخصية الطالب وتبني القيم الإسلامية الأصيلة" },
-  { icon: <Award className="w-7 h-7 text-[#009D43]" />, title: "إنجازات متميزة", desc: "سجل حافل بالنتائج المشرفة والمتفوقين على مستوى الشهادات الرسمية" },
-  { icon: <Heart className="w-7 h-7 text-[#009D43]" />, title: "تربية روحية", desc: "برامج روحية وتزكوية تصقل النفس وتعمق الارتباط بالقرآن الكريم" },
-  { icon: <Star className="w-7 h-7 text-[#009D43]" />, title: "أنشطة متنوعة", desc: "أنشطة لا صفية ثرية تنمي المواهب وتعزز العمل الجماعي والقيادة" },
-];
+function getSchoolInfo(key: string) {
+  try {
+    const data = JSON.parse(localStorage.getItem("schoolInfo") || "{}");
+    return data[key] || null;
+  } catch { return null; }
+}
 
-const shariaCurriculum8 = [
-  "علوم القرآن الكريم والتجويد",
-  "الحديث النبوي الشريف",
-  "الفقه الإسلامي",
-  "العقيدة والتوحيد",
-  "السيرة النبوية",
-  "الأخلاق والآداب الإسلامية",
-  "اللغة العربية الشرعية",
-  "التفسير القرآني",
+function InfoModal({ title, infoKey, onClose }: { title: string; infoKey: string; onClose: () => void }) {
+  const info = getSchoolInfo(infoKey);
+  return (
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+      onClick={onClose}>
+      <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }}
+        className="bg-white rounded-2xl max-w-lg w-full p-8 shadow-2xl relative"
+        onClick={e => e.stopPropagation()}>
+        <button onClick={onClose} className="absolute top-4 left-4 w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-200 transition-colors">
+          <X className="w-4 h-4 text-gray-600" />
+        </button>
+        <h2 className="text-2xl font-black text-gray-900 mb-4">{title}</h2>
+        {info ? (
+          <div>
+            {info.description && <p className="text-gray-700 leading-relaxed mb-4">{info.description}</p>}
+            {info.items?.length > 0 && (
+              <ul className="space-y-2">
+                {info.items.map((item: string, i: number) => (
+                  <li key={i} className="flex items-start gap-2 text-sm text-gray-700">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#009D43] flex-shrink-0 mt-1.5" />{item}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {info.imageUrl && <img src={info.imageUrl} alt={title} className="w-full rounded-xl mt-4 object-cover" />}
+          </div>
+        ) : (
+          <p className="text-gray-500 text-center py-8">المحتوى قيد الإضافة من قبل الإدارة</p>
+        )}
+      </motion.div>
+    </motion.div>
+  );
+}
+
+const features = [
+  {
+    icon: <BookOpen className="w-7 h-7 text-[#009D43]" />,
+    title: "المنهج الشرعي",
+    desc: "المنهج الشرعي المعتمد من وزارة الأوقاف المتكامل لتخريج أجيال راسخة في العلم الشرعي",
+    action: "curriculum",
+    actionLabel: "تصفح المنهج",
+    actionHref: "/curriculum",
+  },
+  {
+    icon: <GraduationCap className="w-7 h-7 text-[#009D43]" />,
+    title: "المنهج التربوي",
+    desc: "المنهج المعتمد من وزارة التربية والتعليم لضمان التفوق الأكاديمي والانفتاح على علوم العصر",
+    action: "curriculum",
+    actionLabel: "تصفح المنهج",
+    actionHref: "/curriculum",
+  },
+  {
+    icon: <Users className="w-7 h-7 text-[#009D43]" />,
+    title: "بيئة تربوية آمنة",
+    desc: "بيئة تعليمية محفزة تنمي شخصية الطالب وتبني القيم الإسلامية الأصيلة",
+    action: null,
+  },
+  {
+    icon: <Award className="w-7 h-7 text-[#009D43]" />,
+    title: "إنجازات متميزة",
+    desc: "سجل حافل بالنتائج المشرفة والمتفوقين على مستوى الشهادات الرسمية",
+    action: "modal",
+    infoKey: "achievements",
+  },
+  {
+    icon: <Heart className="w-7 h-7 text-[#009D43]" />,
+    title: "تربية روحية",
+    desc: "برامج روحية وتزكوية تصقل النفس وتعمق الارتباط بالقرآن الكريم",
+    action: "modal",
+    infoKey: "spiritual",
+  },
+  {
+    icon: <Star className="w-7 h-7 text-[#009D43]" />,
+    title: "أنشطة متنوعة",
+    desc: "أنشطة لا صفية ثرية تنمي المواهب وتعزز العمل الجماعي والقيادة",
+    action: "modal",
+    infoKey: "activities",
+  },
 ];
 
 const newsItems = [
   { category: "أخبار", date: "١٥ آذار ٢٠٢٦", title: "انطلاق الفصل الدراسي الثاني", desc: "استقبلت الثانوية طلابها مع بداية الفصل الثاني بأنشطة ترحيبية متنوعة وورش عمل تحفيزية.", emoji: "📚" },
   { category: "فعاليات", date: "٢ شباط ٢٠٢٦", title: "مسابقة حفظ القرآن الكريم", desc: "تألق طلابنا في المسابقة السنوية لحفظ القرآن الكريم وحصدوا المراتب الأولى على مستوى المنطقة.", emoji: "📿" },
-  { category: "ندوات", date: "١٠ كانون الثاني ٢٠٢٦", title: "ندوة علمية حول الوسطية في الإسلام", desc: "نظّمت الثانوية ندوة علمية بمشاركة نخبة من العلماء والمشايخ حول أهمية الوسطية والاعتدال.", emoji: "🎤" },
+  { category: "ندوات", date: "١٠ كانون الثاني ٢٠٢٦", title: "ندوة علمية حول الوسطية في الإسلام", desc: "نظّمت الثانوية ندوة علمية بمشاركة نخبة من العلماء والمشايخ.", emoji: "🎤" },
 ];
 
 const galleryFolders = [
@@ -56,8 +124,8 @@ const galleryFolders = [
 type Tab = "أخبار" | "فعاليات" | "معرض الصور";
 
 export default function Home() {
-  const [curriculumOpen, setCurriculumOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<Tab>("أخبار");
+  const [modalInfo, setModalInfo] = useState<{ title: string; infoKey: string } | null>(null);
 
   const handleShareLocation = async () => {
     const url = "https://maps.google.com/?q=33.812000,36.556306";
@@ -76,15 +144,19 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center w-full">
           <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7 }} className="mb-4">
-            <img src="/zayd-logo.png" alt="شعار ثانوية زيد بن حارثة" className="h-36 w-auto mx-auto object-contain drop-shadow-2xl" />
+            <img src="/zayd-logo.png" alt="شعار ثانوية زيد بن حارثة" className="h-32 w-auto mx-auto object-contain drop-shadow-2xl" />
           </motion.div>
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }} className="mb-6">
-            <img src="/zayd-name.png" alt="ثانوية الصحابي زيد بن حارثة الشرعية" className="h-20 w-auto mx-auto object-contain drop-shadow-xl" />
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }} className="mb-4">
+            <img src="/zayd-name.png" alt="ثانوية الصحابي زيد بن حارثة الشرعية"
+              className="h-14 w-auto mx-auto object-contain drop-shadow-xl"
+              style={{ filter: "drop-shadow(0 0 20px rgba(255,255,255,0.3))" }} />
           </motion.div>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.6 }} className="text-xl md:text-2xl text-white/90 font-medium mb-10 max-w-3xl mx-auto leading-relaxed">
+          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.6 }}
+            className="text-xl md:text-2xl text-white/90 font-medium mb-10 max-w-3xl mx-auto leading-relaxed">
             منارة تعليمية رائدة تخرج أجيالاً تجمع بين فقه الشريعة وعلوم العصر
           </motion.p>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.6 }} className="flex flex-col sm:flex-row gap-4 justify-center">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.6 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/admissions" className="px-8 py-4 bg-white text-[#009D43] font-bold rounded-xl hover:bg-gray-50 transition-all shadow-lg text-base">انتسب إلينا</Link>
             <Link href="/donate" className="px-8 py-4 bg-yellow-400 text-gray-900 font-bold rounded-xl hover:bg-yellow-300 transition-all shadow-lg text-base">ادعمنا ❤️</Link>
           </motion.div>
@@ -111,7 +183,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Mission / Features */}
+      {/* Mission */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0} className="text-center mb-14">
@@ -126,42 +198,32 @@ export default function Home() {
               <motion.div key={i} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
                 className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
                 <div className="w-12 h-12 bg-[#009D43]/10 rounded-xl flex items-center justify-center mb-4">{feature.icon}</div>
-                <div className="flex items-center justify-between mb-2">
-                  <h3 className="font-bold text-gray-900 text-lg">{feature.title}</h3>
-                  {feature.title === "المنهج الشرعي" && (
-                    <button onClick={() => setCurriculumOpen(!curriculumOpen)}
-                      className="flex items-center gap-1 text-xs text-[#009D43] font-semibold hover:underline">
-                      اعرف أكثر {curriculumOpen ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
-                    </button>
-                  )}
-                </div>
-                <p className="text-gray-600 text-sm leading-relaxed">{feature.desc}</p>
-                {feature.title === "المنهج الشرعي" && (
-                  <AnimatePresence>
-                    {curriculumOpen && (
-                      <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }}>
-                        <div className="mt-4 pt-4 border-t border-gray-100">
-                          <p className="text-xs font-bold text-[#009D43] mb-2">المرحلة الإعدادية (٨ مواد):</p>
-                          <ul className="space-y-1">
-                            {shariaCurriculum8.map((s, j) => (
-                              <li key={j} className="flex items-center gap-2 text-xs text-gray-700">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#009D43] flex-shrink-0" />{s}
-                              </li>
-                            ))}
-                          </ul>
-                          <p className="text-xs font-bold text-gray-400 mt-3">المرحلة الثانوية (١١ مادة) — قريباً</p>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                <h3 className="font-bold text-gray-900 text-lg mb-2">{feature.title}</h3>
+                <p className="text-gray-600 text-sm leading-relaxed mb-4">{feature.desc}</p>
+                {feature.action === "curriculum" && feature.actionHref && (
+                  <Link href={feature.actionHref}
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#009D43] hover:underline">
+                    <ChevronRight className="w-4 h-4" />{feature.actionLabel}
+                  </Link>
+                )}
+                {feature.action === "modal" && feature.infoKey && (
+                  <button onClick={() => setModalInfo({ title: feature.title, infoKey: feature.infoKey! })}
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#009D43] hover:underline">
+                    <ChevronRight className="w-4 h-4" />اعرف أكثر
+                  </button>
                 )}
               </motion.div>
             ))}
           </div>
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={6} className="flex justify-center mt-8">
+            <Link href="/curriculum" className="inline-flex items-center gap-2 px-7 py-3 bg-[#009D43] text-white font-bold rounded-xl hover:bg-[#007a34] transition-all shadow-md text-sm">
+              <BookOpen className="w-4 h-4" />تصفح المناهج والكتب
+            </Link>
+          </motion.div>
         </div>
       </section>
 
-      {/* News & Events Section */}
+      {/* News */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0} className="text-center mb-12">
@@ -169,8 +231,6 @@ export default function Home() {
             <h2 className="text-3xl md:text-4xl font-black text-gray-900 mb-3">آخر المستجدات</h2>
             <p className="text-gray-600 max-w-xl mx-auto">تابعوا أحدث أخبار وفعاليات ثانوية زيد بن حارثة</p>
           </motion.div>
-
-          {/* Tabs */}
           <div className="flex justify-center mb-8">
             <div className="flex bg-gray-100 rounded-xl p-1 gap-1">
               {(["أخبار", "فعاليات", "معرض الصور"] as Tab[]).map((tab) => (
@@ -184,16 +244,15 @@ export default function Home() {
               ))}
             </div>
           </div>
-
           <AnimatePresence mode="wait">
             {activeTab !== "معرض الصور" ? (
               <motion.div key={activeTab} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3 }}
                 className="space-y-4 max-w-3xl mx-auto">
-                {newsItems.filter(n => activeTab === "أخبار" ? n.category !== "فعاليات" : n.category === "فعاليات" || n.category === "ندوات").map((item, i) => (
+                {newsItems.map((item, i) => (
                   <motion.div key={i} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
                     className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 hover:shadow-md transition-shadow">
                     <div className="flex items-start justify-between mb-2">
-                      <span className="px-3 py-1 rounded-full text-xs font-bold" style={{ backgroundColor: "#009D43" + "18", color: "#009D43" }}>{item.category}</span>
+                      <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#009D43]/10 text-[#009D43]">{item.category}</span>
                       <span className="text-xs text-gray-400 flex items-center gap-1"><Calendar className="w-3 h-3" />{item.date}</span>
                     </div>
                     <h3 className="text-lg font-black text-gray-900 mb-2">{item.title}</h3>
@@ -211,15 +270,12 @@ export default function Home() {
                     className="bg-gray-50 hover:bg-[#009D43]/5 border-2 border-gray-200 hover:border-[#009D43]/30 rounded-2xl p-6 text-center transition-all group">
                     <div className="text-4xl mb-3">{folder.emoji}</div>
                     <p className="font-bold text-gray-900 text-sm group-hover:text-[#009D43] transition-colors">{folder.label}</p>
-                    <p className="text-xs text-gray-400 mt-1 flex items-center justify-center gap-1">
-                      <Download className="w-3 h-3" />{folder.count} صورة
-                    </p>
+                    <p className="text-xs text-gray-400 mt-1 flex items-center justify-center gap-1"><Download className="w-3 h-3" />{folder.count} صورة</p>
                   </motion.button>
                 ))}
               </motion.div>
             )}
           </AnimatePresence>
-
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={4} className="flex justify-center mt-8">
             <Link href="/news" className="px-7 py-3 border-2 border-[#76005A] text-[#76005A] font-bold rounded-xl hover:bg-[#76005A] hover:text-white transition-all text-sm">
               عرض جميع الأخبار
@@ -228,13 +284,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Map Section */}
+      {/* Map */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0} className="text-center mb-10">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#009D43]/10 text-[#009D43] rounded-full text-sm font-bold mb-4">
-              <MapPin className="w-4 h-4" />موقعنا
-            </span>
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#009D43]/10 text-[#009D43] rounded-full text-sm font-bold mb-4"><MapPin className="w-4 h-4" />موقعنا</span>
             <h2 className="text-3xl font-black text-gray-900 mb-1">موقع الثانوية على الخريطة</h2>
             <p className="text-gray-500 text-sm">سوريا - ريف دمشق - عين التينة</p>
             <p className="text-gray-400 text-xs mt-0.5">بناء خالد خالد أبو الوليد</p>
@@ -255,7 +309,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA Banner */}
+      {/* CTA */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial={{ opacity: 0, scale: 0.97 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
@@ -272,6 +326,11 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
+
+      {/* Info Modal */}
+      <AnimatePresence>
+        {modalInfo && <InfoModal title={modalInfo.title} infoKey={modalInfo.infoKey} onClose={() => setModalInfo(null)} />}
+      </AnimatePresence>
     </div>
   );
 }
